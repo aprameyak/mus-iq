@@ -17,11 +17,16 @@ class RatingViewModel: ObservableObject {
     }
     
     func setRating(_ value: Int) {
+        guard (1...10).contains(value) else {
+            errorMessage = "Rating must be between 1 and 10"
+            return
+        }
+        errorMessage = nil
         rating = value
     }
     
     func setHoverRating(_ value: Int) {
-        hoverRating = value
+        hoverRating = (0...10).contains(value) ? value : hoverRating
     }
     
     func submitRating(for musicItemId: String) async -> Bool {
