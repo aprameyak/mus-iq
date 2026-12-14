@@ -24,7 +24,14 @@ Live site: https://musiq.aprameyakannan.com
 
 You need Node.js 20 (CI uses 20.x), a PostgreSQL database such as a Supabase project, and Xcode for the iOS app.
 
-There are no `.env.example` files in the repo, so create `backend/.env` and `etl/.env` yourself — each variable is documented below.
+Copy the example files before starting the API and the ETL:
+
+```bash
+cp backend/.env.example backend/.env
+cp etl/.env.example etl/.env
+```
+
+Replace the placeholder database and Supabase values in `backend/.env`. Each variable is documented below.
 
 Run the API:
 
