@@ -19,8 +19,11 @@ class UserSearchViewModel: ObservableObject {
     }
     
     func search() {
-        guard searchQuery.count >= 2 else {
+        let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard query.count >= 2 else {
             users = []
+            isSearching = false
+            searchTask?.cancel()
             return
         }
         
@@ -29,7 +32,7 @@ class UserSearchViewModel: ObservableObject {
         
         searchTask = Task {
             do {
-                let results = try await profileService.searchUsers(query: searchQuery)
+                let results = try await profileService.searchUsers(query: query)
                 if !Task.isCancelled {
                     self.users = results
                     self.isSearching = false
