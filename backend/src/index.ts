@@ -18,18 +18,19 @@ app.set('trust proxy', 1);
 app.use(helmet());
 app.use(securityMiddleware);
 
-const getAllowedOrigins = (): string[] | boolean => {
+const getAllowedOrigins = (): string[] => {
   const corsOrigin = process.env.CORS_ORIGIN;
 
-  if (!corsOrigin || corsOrigin === '*') {
-    if (process.env.NODE_ENV === 'production') {
-      logger.warn('CORS_ORIGIN is not set or set to * in production. This is insecure.');
-      return false;
-    }
-    return true;
+  if (corsOrigin && corsOrigin !== '*') {
+    return corsOrigin.split(',').map(origin => origin.trim()).filter(Boolean);
   }
 
-  return corsOrigin.split(',').map(origin => origin.trim()).filter(Boolean);
+  if (process.env.NODE_ENV === 'production') {
+    logger.warn('CORS_ORIGIN is not set or set to * in production. Using the site origin only.');
+    return ['https://musiq.aprameyakannan.com'];
+  }
+
+  return ['https://musiq.aprameyakannan.com', 'http://localhost:3000', 'http://localhost:3001'];
 };
 
 const corsOptions = {

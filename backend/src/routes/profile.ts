@@ -282,7 +282,8 @@ router.get('/search', authMiddleware, async (req: AuthRequest, res, next) => {
       throw new CustomError('Unauthorized', 401);
     }
 
-    const query = req.query.q as string;
+    const rawQuery = req.query.q;
+    const query = typeof rawQuery === 'string' ? rawQuery.trim() : '';
     if (!query || query.length < 2) {
       throw new CustomError('Search query must be at least 2 characters', 400);
     }
