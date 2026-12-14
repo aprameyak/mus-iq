@@ -1,6 +1,10 @@
 import Foundation
 
-class SocialService {
+protocol SocialServicing {
+    func getFriends() async throws -> [Friend]
+}
+
+class SocialService: SocialServicing {
     private let apiService = APIService.shared
     
     func getFriends() async throws -> [Friend] {
