@@ -8,9 +8,9 @@ class SocialViewModel: ObservableObject {
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
     
-    private let socialService: SocialService
+    private let socialService: SocialServicing
     
-    init(socialService: SocialService = SocialService()) {
+    init(socialService: SocialServicing = SocialService()) {
         self.socialService = socialService
     }
     
