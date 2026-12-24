@@ -29,6 +29,7 @@ jest.mock('../src/middleware/auth.middleware', () => ({
 
 import request from 'supertest';
 import app from '../src/index';
+import { authMiddleware } from '../src/middleware/auth.middleware';
 
 describe('Ratings Routes', () => {
     beforeEach(() => {
@@ -91,8 +92,7 @@ describe('Ratings Routes', () => {
         });
 
         it('should allow admin to see other user ratings', async () => {
-            const { authMiddleware } = require('../src/middleware/auth.middleware');
-            authMiddleware.mockImplementationOnce((req: any, _res: any, next: any) => {
+            (authMiddleware as jest.Mock).mockImplementationOnce((req: any, _res: any, next: any) => {
                 req.userId = 'admin-id';
                 req.userRole = 'admin';
                 next();
