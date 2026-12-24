@@ -42,7 +42,7 @@ export default function Support() {
               <h2 className="text-2xl font-semibold text-textPrimary mb-3">Need Help?</h2>
               <p className="leading-relaxed">
                 If you encounter any issues or have questions, please contact us through the app settings 
-                or reach out to our support team. We're here to help you get the most out of MusIQ.
+                or reach out to our support team. We&apos;re here to help you get the most out of MusIQ.
               </p>
             </section>
           </div>
