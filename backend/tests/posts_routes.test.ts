@@ -28,6 +28,7 @@ jest.mock('../src/middleware/auth.middleware', () => ({
 
 import request from 'supertest';
 import app from '../src/index';
+import { authMiddleware } from '../src/middleware/auth.middleware';
 
 describe('Posts Routes', () => {
     beforeEach(() => {
@@ -72,8 +73,7 @@ describe('Posts Routes', () => {
         });
 
         it('should return 401 if unauthorized', async () => {
-            const { authMiddleware } = require('../src/middleware/auth.middleware');
-            authMiddleware.mockImplementationOnce((req: any, _res: any, next: any) => {
+            (authMiddleware as jest.Mock).mockImplementationOnce((req: any, _res: any, next: any) => {
                 req.userId = undefined;
                 next();
             });
