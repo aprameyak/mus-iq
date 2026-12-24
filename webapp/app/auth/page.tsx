@@ -52,7 +52,7 @@ function ResetPasswordModal({ tokens, onClose }: { tokens: { access_token: strin
       } else {
         setError(response.error?.message || 'Failed to update password');
       }
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred');
     } finally {
       setLoading(false);
@@ -178,7 +178,7 @@ export default function AuthPage() {
       } else {
         setError(response.error?.message || 'Failed to send reset email');
       }
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred');
     } finally {
       setLoading(false);
