@@ -213,7 +213,7 @@ export default function AuthPage() {
               </div>
               <p className="text-2xl font-bold text-textPrimary mb-2">Check your email</p>
               <p className="text-textSecondary mb-8">
-                We've sent a recovery link to <strong>{email}</strong>.
+                We&apos;ve sent a recovery link to <strong>{email}</strong>.
               </p>
               <button
                 onClick={() => setResetSent(false)}
@@ -225,7 +225,7 @@ export default function AuthPage() {
           ) : (
             <>
               <h2 className="text-2xl font-bold text-textPrimary mb-2 text-center">Forgot Password?</h2>
-              <p className="text-textSecondary text-center mb-8">Enter your email and we'll send you a link to reset your password.</p>
+              <p className="text-textSecondary text-center mb-8">Enter your email and we&apos;ll send you a link to reset your password.</p>
 
               {error && (
                 <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm font-medium">
