@@ -54,7 +54,7 @@ function ResetPasswordForm() {
             } else {
                 setError(response.error?.message || 'Failed to update password');
             }
-        } catch (err) {
+        } catch {
             setError('An unexpected error occurred');
         } finally {
             setLoading(false);
