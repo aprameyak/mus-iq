@@ -151,6 +151,9 @@ router.get('/search', searchLimiter, authMiddleware, async (req, res, next) => {
       return;
     }
 
+    const limit = Math.min(Math.max(parseInt(req.query.limit as string) || 20, 1), 50);
+    const offset = Math.max(parseInt(req.query.offset as string) || 0, 0);
+
     const result = await pool.query(
       `SELECT 
           mi.*,
@@ -165,9 +168,9 @@ router.get('/search', searchLimiter, authMiddleware, async (req, res, next) => {
            mi.title ILIKE $2 OR
            mi.artist ILIKE $2
          GROUP BY mi.id
-         ORDER BY search_similarity DESC, rating DESC
-         LIMIT 20`,
-      [query, `%${query}%`]
+         ORDER BY search_similarity DESC, rating DESC, mi.id
+         LIMIT $3 OFFSET $4`,
+      [query, `%${query}%`, limit, offset]
     );
 
     const items = result.rows.map((row: any) => ({
