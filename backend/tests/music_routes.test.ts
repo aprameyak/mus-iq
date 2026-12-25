@@ -115,6 +115,12 @@ describe('Music Routes', () => {
             expect(res.body.data[0].title).toBe('Result');
         });
 
+        it('should clamp limit and offset', async () => {
+            mockPool.query.mockResolvedValue({ rows: [] });
+            await request(app).get('/api/music/search?q=query&limit=500&offset=-3');
+            expect(mockPool.query).toHaveBeenLastCalledWith(expect.any(String), ['query', '%query%', 50, 0]);
+        });
+
         it('should handle short query', async () => {
             const res = await request(app).get('/api/music/search?q=a');
             expect(res.status).toBe(200);
