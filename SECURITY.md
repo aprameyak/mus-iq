@@ -21,7 +21,7 @@ We take the security of MusIQ seriously. If you believe you have found a securit
 
 ### Please DO:
 
-1. **Email us directly** at [INSERT SECURITY EMAIL] with details about the vulnerability
+1. **Open an issue asking for a private contact**, without describing the vulnerability, then send the details privately
 2. Include as much information as possible:
    - Type of vulnerability (e.g., SQL injection, XSS, authentication bypass)
    - Location of the vulnerable code (file, function, line number if possible)
@@ -100,7 +100,7 @@ Security updates will be released as patches to the current version. Critical se
 
 ## Contact
 
-For security-related questions or concerns, please contact us at [INSERT SECURITY EMAIL].
+For security-related questions or concerns, open an issue asking for a private contact, without sensitive details.
 
 Thank you for helping keep MusIQ and our users safe!
 
