@@ -122,6 +122,16 @@ npm run test:coverage
 
 The Jest suites live in `backend/tests/` and cover the routes, auth service, Supabase service, and middleware. Coverage thresholds are set in `backend/jest.config.js`.
 
+### iOS tests
+
+```bash
+cd frontend
+pod install
+open a.xcworkspace
+```
+
+Select the MusicApp scheme and press Cmd+U. Unit tests are in `frontend/MusicAppTests/` and UI tests in `frontend/MusicAppUITests/`.
+
 ## API
 
 All routes are mounted under `/api` in `backend/src/index.ts`:
