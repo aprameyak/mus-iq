@@ -20,7 +20,7 @@ This project adheres to a Code of Conduct that all contributors are expected to 
 ## Getting Started
 
 1. Fork the repository
-2. Clone your fork: `git clone https://github.com/your-username/MusicApp.git`
+2. Clone your fork: `git clone https://github.com/your-username/mus-iq.git`
 3. Create a branch: `git checkout -b feature/your-feature-name`
 4. Make your changes
 5. Commit your changes: `git commit -m "Add your meaningful commit message"`
