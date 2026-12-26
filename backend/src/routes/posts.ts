@@ -232,8 +232,8 @@ router.post(
 
 router.get('/feed', authMiddleware, async (req: AuthRequest, res, next) => {
   try {
-    const page = parseInt(req.query.page as string) || 1;
-    const limit = parseInt(req.query.limit as string) || 20;
+    const page = Math.max(parseInt(req.query.page as string) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit as string) || 20, 1), 100);
     const offset = (page - 1) * limit;
 
     const result = await pool.query(
@@ -578,8 +578,8 @@ router.delete('/:id/share', authMiddleware, async (req: AuthRequest, res, next) 
 router.get('/user/:userId', authMiddleware, async (req: AuthRequest, res, next) => {
   try {
     const { userId } = req.params;
-    const page = parseInt(req.query.page as string) || 1;
-    const limit = parseInt(req.query.limit as string) || 20;
+    const page = Math.max(parseInt(req.query.page as string) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit as string) || 20, 1), 100);
     const offset = (page - 1) * limit;
 
     const result = await pool.query(
