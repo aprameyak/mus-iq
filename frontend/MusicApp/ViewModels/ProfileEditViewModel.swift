@@ -134,6 +134,8 @@ class ProfileEditViewModel: ObservableObject {
             isUpdating = false
             return false
         }
+    }
+    
     func uploadProfilePicture() async -> Bool {
         guard let image = selectedImage else { return false }
         guard let imageData = image.jpegData(compressionQuality: 0.7) else { return false }
@@ -174,6 +176,8 @@ class ProfileEditViewModel: ObservableObject {
             isUploadingImage = false
             return false
         }
+    }
+    
     func removeProfilePicture() async -> Bool {
         isUploadingImage = true
         updateError = nil

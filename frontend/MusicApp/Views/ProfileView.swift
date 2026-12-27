@@ -70,6 +70,7 @@ struct ProfileView: View {
 
                 ScrollView {
                     VStack(spacing: 24) {
+                        VStack(spacing: 20) {
                             PhotosPicker(selection: $selectedItem, matching: .images) {
                                 if let profileUrl = viewModel.user?.profilePictureUrl ?? appState.currentUser?.profilePictureUrl,
                                    let url = URL(string: profileUrl) {
