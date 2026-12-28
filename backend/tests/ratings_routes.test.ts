@@ -15,9 +15,9 @@ jest.mock('../src/middleware/rate-limit.middleware', () => ({
     rateLimitMiddleware: (_req: any, _res: any, next: any) => next()
 }));
 
-jest.mock('../src/middleware/validation.middleware', () => ({
-    validate: () => (_req: any, _res: any, next: any) => next()
-}));
+jest.mock('../src/middleware/validation.middleware', () =>
+    jest.requireActual('../src/middleware/validation.middleware')
+);
 
 jest.mock('../src/middleware/auth.middleware', () => ({
     authMiddleware: jest.fn((req: any, _res: any, next: any) => {
@@ -37,7 +37,15 @@ describe('Ratings Routes', () => {
     });
 
     describe('POST /api/ratings', () => {
-        const body = { musicItemId: 'mid', rating: 10, tags: ['cool'] };
+        const body = { musicItemId: '00000000-0000-4000-8000-000000000001', rating: 10, tags: ['cool'] };
+
+        it.each([0, 11])('should reject rating score %i outside the allowed range', async (rating) => {
+            const res = await request(app).post('/api/ratings').send({ ...body, rating });
+
+            expect(res.status).toBe(400);
+            expect(res.body.message).toContain('Rating must be between 1 and 10');
+            expect(mockPool.query).not.toHaveBeenCalled();
+        });
 
         it('should update existing rating', async () => {
             mockPool.query
