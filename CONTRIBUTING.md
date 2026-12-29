@@ -47,6 +47,40 @@ npm run migrate
 npm run dev
 ```
 
+### Backend with Docker Compose
+
+The root `docker-compose.yml` runs the backend only; there is no database
+service in the Compose file, so PostgreSQL/Supabase stays external and is
+reached through the values in `backend/.env`. This is the quickest way to run
+the API without installing Node.js locally:
+
+```bash
+# 1. Create the env file Compose passes to the backend (env_file: ./backend/.env).
+#    Compose fails to start if this file is missing.
+cp backend/.env.example backend/.env
+# Edit backend/.env and fill in real values (at minimum DATABASE_URL and the
+# Supabase keys). Never commit backend/.env.
+
+# 2. Build and start the backend from the repository root.
+docker compose up --build
+```
+
+The backend listens on port 3000 inside the container and is published at
+<http://localhost:3001> on your machine (`3001:3000` in `docker-compose.yml`).
+
+Useful follow-up commands, also from the repository root:
+
+```bash
+docker compose logs -f backend   # follow backend logs
+docker compose down              # stop and remove the container
+```
+
+Note that Compose bind-mounts `./backend/src` to `/app/src`, but the image
+runs the compiled output (`node dist/src/index.js`), so editing TypeScript
+source does not hot-reload the running container: re-run
+`docker compose up --build` to pick up backend changes. For a hot-reloading
+edit loop, use the local Node.js setup above (`npm run dev`) instead.
+
 ### Frontend Setup
 
 ```bash
