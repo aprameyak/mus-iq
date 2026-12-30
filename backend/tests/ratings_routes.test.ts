@@ -43,7 +43,7 @@ describe('Ratings Routes', () => {
             const res = await request(app).post('/api/ratings').send({ ...body, rating });
 
             expect(res.status).toBe(400);
-            expect(res.body.message).toContain('Rating must be between 1 and 10');
+            expect(res.body.error.message).toContain('Rating must be between 1 and 10');
             expect(mockPool.query).not.toHaveBeenCalled();
         });
 

@@ -5,7 +5,11 @@ import { getDatabasePool } from '../database/connection';
 
 export const validate = (validations: ValidationChain[]) => {
   return async (req: Request, _res: Response, next: NextFunction): Promise<void> => {
-    await Promise.all(validations.map(validation => validation.run(req)));
+    try {
+      await Promise.all(validations.map(validation => validation.run(req)));
+    } catch (error) {
+      return next(error);
+    }
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -14,7 +18,7 @@ export const validate = (validations: ValidationChain[]) => {
         message: err.msg
       }));
 
-      throw new CustomError(`Validation failed: ${errorMessages.map(e => e.message).join(', ')}`, 400);
+      return next(new CustomError(`Validation failed: ${errorMessages.map(e => e.message).join(', ')}`, 400));
     }
 
     next();

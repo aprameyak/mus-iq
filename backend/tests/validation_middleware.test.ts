@@ -10,7 +10,9 @@ const valid = { musicItemId: '123e4567-e89b-42d3-a456-426614174000', rating: 5 }
 
 describe('validation middleware', () => {
     it('calls next for a valid rating', async () => {
-        expect(await run(valid)).toHaveBeenCalledTimes(1);
+        const next = await run(valid);
+        expect(next).toHaveBeenCalledTimes(1);
+        expect(next).toHaveBeenCalledWith();
     });
 
     it.each([
@@ -19,6 +21,11 @@ describe('validation middleware', () => {
         [{ ...valid, tags: 'pop' }, 'Tags must be an array'],
         [{ ...valid, tags: [1] }, 'Each tag must be a string'],
     ])('rejects %j', async (body, message) => {
-        await expect(run(body)).rejects.toMatchObject({ statusCode: 400, message: `Validation failed: ${message}` });
+        const next = await run(body);
+        expect(next).toHaveBeenCalledTimes(1);
+        expect(next).toHaveBeenCalledWith(expect.objectContaining({
+            statusCode: 400,
+            message: `Validation failed: ${message}`
+        }));
     });
 });
