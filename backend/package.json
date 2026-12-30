@@ -88,23 +88,23 @@
     "tar": "^7.5.3",
     "diff": "^8.0.3",
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.31"
     },
     "@jest/reporters": {
       "glob": "^14.0.2",
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.31"
     },
     "jest-config": {
       "glob": "^14.0.2",
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.31"
     },
     "jest-runtime": {
       "glob": "^14.0.2",
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.31"
     },
     "test-exclude": {
       "glob": "^14.0.2",
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.31"
     },
     "flat-cache": "^4.0.1"
   }
