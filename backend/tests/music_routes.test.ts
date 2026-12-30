@@ -108,6 +108,24 @@ describe('Music Routes', () => {
     });
 
     describe('GET /api/music/search', () => {
+        it('skips blank searches', async () => {
+            const res = await request(app).get('/api/music/search').query({q: '   '});
+            expect(res.body.data).toEqual([]);
+            expect(mockPool.query).not.toHaveBeenCalled();
+        });
+
+        it.each(['x'.repeat(201), 'ab\0cd'])('rejects invalid search input', async q => {
+            const res = await request(app).get('/api/music/search').query({q});
+            expect(res.status).toBe(400);
+            expect(mockPool.query).not.toHaveBeenCalled();
+        });
+
+        it('treats SQL wildcards as literal text', async () => {
+            mockPool.query.mockResolvedValue({ rows: [] });
+            await request(app).get('/api/music/search').query({q: '  100%_  '});
+            expect(mockPool.query).toHaveBeenCalledWith(expect.any(String), ['100%_', '%100\\%\\_%', 20, 0]);
+        });
+
         it('should search successfully', async () => {
             mockPool.query.mockResolvedValue({ rows: [{ id: '1', title: 'Result' }] });
             const res = await request(app).get('/api/music/search?q=query');

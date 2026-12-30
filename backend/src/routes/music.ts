@@ -139,11 +139,13 @@ router.get('/feed', authMiddleware, async (req: AuthRequest, res, next) => {
 
 router.get('/search', searchLimiter, authMiddleware, async (req, res, next) => {
   try {
-    const rawQuery = req.query.q;
-    const query =
-      typeof rawQuery === 'string' ? rawQuery : Array.isArray(rawQuery) ? (rawQuery[0] ?? '') : '';
-
-    if (!query || (typeof query === 'string' && query.length < 2)) {
+    const rawQuery = Array.isArray(req.query.q) ? req.query.q[0] : req.query.q;
+    const query = typeof rawQuery === 'string' ? rawQuery.trim() : '';
+    if (query.length > 200 || query.includes('\0')) {
+      res.status(400).json({ success: false, error: 'Invalid search query' });
+      return;
+    }
+    if (query.length < 2) {
       res.json({
         success: true,
         data: [],
@@ -170,7 +172,7 @@ router.get('/search', searchLimiter, authMiddleware, async (req, res, next) => {
          GROUP BY mi.id
          ORDER BY search_similarity DESC, rating DESC, mi.id
          LIMIT $3 OFFSET $4`,
-      [query, `%${query}%`, limit, offset]
+      [query, `%${query.replace(/[\\%_]/g, '\\$&')}%`, limit, offset]
     );
 
     const items = result.rows.map((row: any) => ({
