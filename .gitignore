@@ -51,3 +51,8 @@ Carthage/Build/
 
 *.backup
 xcuserdata/
+
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
