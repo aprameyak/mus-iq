@@ -69,14 +69,6 @@ export const getDatabasePool = (): Pool => {
   return pool;
 };
 
-export const closeDatabasePool = async (): Promise<void> => {
-  if (pool) {
-    await pool.end();
-    pool = null;
-    logger.info('Database pool closed');
-  }
-};
-
 export const testConnection = async (): Promise<boolean> => {
   try {
     const testPool = getDatabasePool();
@@ -89,46 +81,4 @@ export const testConnection = async (): Promise<boolean> => {
   }
 };
 
-export const queryWithRetry = async <T = any>(
-  queryText: string,
-  params?: any[],
-  maxRetries: number = 3
-): Promise<T[]> => {
-  const pool = getDatabasePool();
-  let lastError: Error | null = null;
-
-  for (let attempt = 1; attempt <= maxRetries; attempt++) {
-    try {
-      const result = await pool.query(queryText, params);
-      return result.rows;
-    } catch (error: any) {
-      lastError = error;
-      
-      const isConnectionError = 
-        error.code === '57P01' || 
-        error.code === '57P02' || 
-        error.code === '57P03' ||
-        error.code === 'ECONNRESET' ||
-        error.code === 'ETIMEDOUT' ||
-        error.message?.includes('Connection terminated') ||
-        error.message?.includes('Connection closed');
-
-      if (isConnectionError && attempt < maxRetries) {
-        const delay = Math.min(1000 * Math.pow(2, attempt - 1), 5000);
-        logger.warn(`Database query failed, retrying (attempt ${attempt}/${maxRetries})`, {
-          error: error.message,
-          code: error.code,
-          delay,
-          service: 'musiq-api'
-        });
-        await new Promise(resolve => setTimeout(resolve, delay));
-        continue;
-      }
-
-      throw error;
-    }
-  }
-
-  throw lastError || new Error('Database query failed after retries');
-};
 
